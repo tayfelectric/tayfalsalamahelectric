@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="HR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>طيف السلامة للكهرباء | متجر إلكتروني</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Barlow+Condensed:wght@600;700;800;900&family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --dark:#080c12;--dark2:#0f1520;--dark3:#161e2c;--dark4:#1d2638;
+  --orange:#f28c28;--orange2:#ffaa4d;--orange-dim:rgba(242,140,40,0.12);
+  --white:#fff;--gray:#8899aa;--gray2:#c0cad6;
+  --green:#22c55e;--red:#ef4444;
+  --radius:14px;--radius-sm:9px;
+  --nav-h:68px;
+}
+html{scroll-behavior:smooth}
+body{background:var(--dark);color:var(--white);overflow-x:hidden}
+body.ar{font-family:'Tajawal',sans-serif;direction:rtl}
+body.en{font-family:'Barlow',sans-serif;direction:ltr}
+
+/* ══ SCROLLBAR ══ */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--dark2)}
+::-webkit-scrollbar-thumb{background:var(--orange);border-radius:3px}
+
+/* ══ TOP BAR ══ */
+.topbar{
+  background:var(--orange);
+  padding:8px 5%;font-size:13px;font-weight:600;
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:8px;
+}
+.topbar a{color:var(--white);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.topbar .tb-links{display:flex;gap:20px}
+
+/* ══ NAV ══ */
+nav{
+  position:sticky;top:0;z-index:900;
+  height:var(--nav-h);
+  background:rgba(8,12,18,0.97);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(255,255,255,0.07);
+  padding:0 5%;
+  display:flex;align-items:center;gap:16px;
+  transition:box-shadow .3s;
+}
+nav.scrolled{box-shadow:0 4px 30px rgba(0,0,0,0.6)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0}
+.logo-bolt{
+  width:38px;height:38px;background:var(--orange);
+  border-radius:9px;display:grid;place-items:center;
+  font-size:19px;box-shadow:0 0 16px rgba(242,140,40,0.4);
+  transition:transform .2s;
+}
+.logo:hover .logo-bolt{transform:scale(1.1)}
+.logo-name strong{display:block;font-size:14px;font-weight:800}
+.logo-name span{display:block;font-size:10px;color:var(--orange);font-weight:600}
+
+/* search */
+.nav-search{
+  flex:1;max-width:480px;
+  display:flex;align-items:center;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:50px;overflow:hidden;
+  transition:border-color .2s;
+}
+.nav-search:focus-within{border-color:var(--orange)}
+.nav-search input{
+  flex:1;background:transparent;border:none;
+  color:var(--white);padding:10px 16px;font-size:14px;outline:none;
+}
+body.ar .nav-search input{font-family:'Tajawal',sans-serif}
+body.en .nav-search input{font-family:'Barlow',sans-serif}
+.nav-search input::placeholder{color:rgba(255,255,255,0.25)}
+.nav-search button{
+  background:var(--orange);border:none;
+  padding:10px 16px;cursor:pointer;font-size:16px;
+  transition:background .2s;
+}
+.nav-search button:hover{background:var(--orange2)}
+
+.nav-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.lang-btn{
+  display:flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.12);
+  border-radius:30px;padding:7px 14px;
+  cursor:pointer;font-size:12px;font-weight:700;
+  color:var(--white);transition:all .2s;white-space:nowrap;
+}
+.lang-btn:hover{background:var(--orange-dim);border-color:var(--orange);color:var(--orange)}
+.cart-btn{
+  position:relative;background:var(--orange-dim);
+  border:1px solid rgba(242,140,40,0.25);
+  border-radius:10px;padding:9px 14px;
+  cursor:pointer;font-size:20px;
+  transition:all .2s;display:flex;align-items:center;gap:8px;
+}
+.cart-btn:hover{background:rgba(242,140,40,0.2);border-color:var(--orange)}
+.cart-count{
+  position:absolute;top:-6px;
+  background:var(--red);color:var(--white);
+  border-radius:50%;width:19px;height:19px;
+  font-size:11px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;
+  display:none;
+}
+body.ar .cart-count{left:-6px;right:auto}
+body.en .cart-count{right:-6px;left:auto}
+.cart-btn-label{font-size:13px;font-weight:700}
+.nav-contact-btn{
+  background:var(--orange);color:var(--white);
+  padding:9px 18px;border-radius:9px;
+  text-decoration:none;font-weight:700;font-size:13px;
+  transition:all .2s;white-space:nowrap;
+}
+.nav-contact-btn:hover{background:var(--orange2);transform:translateY(-1px)}
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;flex-shrink:0}
+.ham span{width:23px;height:2px;background:var(--white);border-radius:2px;transition:.3s}
+
+/* ══ CATEGORY NAV ══ */
+.cat-nav{
+  background:var(--dark2);
+  border-bottom:1px solid rgba(255,255,255,0.06);
+  padding:0 5%;
+  display:flex;gap:0;overflow-x:auto;
+  scrollbar-width:none;
+}
+.cat-nav::-webkit-scrollbar{display:none}
+.cat-nav a{
+  display:flex;align-items:center;gap:8px;
+  padding:14px 20px;
+  color:rgba(255,255,255,0.6);
+  font-size:14px;font-weight:600;
+  text-decoration:none;white-space:nowrap;
+  border-bottom:2px solid transparent;
+  transition:all .2s;
+}
+.cat-nav a:hover,.cat-nav a.active{color:var(--orange);border-bottom-color:var(--orange)}
+.cat-nav a span{font-size:18px}
+
+/* ══ MOBILE MENU ══ */
+.mob-menu{
+  position:fixed;top:0;bottom:0;width:290px;
+  background:var(--dark2);
+  z-index:1100;
+  padding:24px;
+  display:flex;flex-direction:column;gap:0;
+  transform:translateX(110%);transition:transform .3s;
+  overflow-y:auto;
+  border-right:1px solid rgba(255,255,255,0.07);
+}
+body.ar .mob-menu{right:0;left:auto;transform:translateX(110%)}
+body.en .mob-menu{left:0;right:auto;transform:translateX(-110%)}
+.mob-menu.open{transform:translateX(0)!important}
+.mob-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,0.7);
+  z-index:1099;display:none;
+}
+.mob-overlay.open{display:block}
+.mob-close{
+  align-self:flex-start;background:rgba(255,255,255,0.07);
+  border:none;color:var(--white);padding:8px 14px;
+  border-radius:8px;cursor:pointer;font-size:14px;margin-bottom:20px;
+}
+.mob-menu h4{font-size:11px;font-weight:800;letter-spacing:2px;color:var(--orange);text-transform:uppercase;margin:16px 0 8px}
+.mob-menu a{
+  display:flex;align-items:center;gap:10px;
+  padding:12px 0;color:rgba(255,255,255,0.75);
+  text-decoration:none;font-size:15px;font-weight:500;
+  border-bottom:1px solid rgba(255,255,255,0.05);
+}
+.mob-menu a span{font-size:20px}
+.mob-menu a:hover{color:var(--orange)}
+.mob-lang-btn{
+  display:flex;align-items:center;gap:10px;
+  padding:12px 0;color:var(--orange);
+  font-size:15px;font-weight:700;cursor:pointer;
+  border-bottom:1px solid rgba(255,255,255,0.05);
+}
+
+/* ══ HERO SLIDER ══ */
+.hero{position:relative;overflow:hidden;height:520px;background:var(--dark2)}
+.slides{display:flex;transition:transform .5s ease;height:100%}
+.slide{
+  min-width:100%;height:100%;
+  display:flex;align-items:center;
+  padding:0 8%;position:relative;overflow:hidden;
+}
+.slide-1{background:linear-gradient(135deg,#060f1f 0%,#0e2448 60%,#050d1a 100%)}
+.slide-2{background:linear-gradient(135deg,#130800 0%,#3d1a00 60%,#130800 100%)}
+.slide-3{background:linear-gradient(135deg,#040d04 0%,#0e2e0e 60%,#040d04 100%)}
+.slide-emoji{
+  position:absolute;font-size:280px;opacity:.06;
+  line-height:1;pointer-events:none;
+}
+body.ar .slide-emoji{left:5%;top:50%;transform:translateY(-50%)}
+body.en .slide-emoji{right:5%;top:50%;transform:translateY(-50%)}
+.slide-content{position:relative;z-index:1;max-width:580px}
+.slide-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(242,140,40,0.15);border:1px solid rgba(242,140,40,0.35);
+  border-radius:30px;padding:6px 16px;
+  font-size:12px;font-weight:700;color:var(--orange);
+  margin-bottom:18px;letter-spacing:1px;text-transform:uppercase;
+}
+.slide-content h1{
+  font-size:clamp(32px,5vw,60px);font-weight:900;line-height:1.1;
+  margin-bottom:14px;
+}
+body.en .slide-content h1{font-family:'Barlow Condensed',sans-serif;letter-spacing:-.5px}
+.slide-content p{font-size:16px;color:rgba(255,255,255,0.6);line-height:1.7;margin-bottom:26px;max-width:440px}
+.slide-btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn-orange{
+  background:var(--orange);color:var(--white);
+  padding:13px 26px;border-radius:9px;text-decoration:none;
+  font-weight:800;font-size:15px;display:inline-flex;align-items:center;gap:7px;
+  transition:all .25s;box-shadow:0 8px 24px rgba(242,140,40,0.3);
+  border:none;cursor:pointer;
+}
+body.ar .btn-orange{font-family:'Tajawal',sans-serif}
+body.en .btn-orange{font-family:'Barlow',sans-serif}
+.btn-orange:hover{background:var(--orange2);transform:translateY(-2px)}
+.btn-ghost{
+  background:transparent;color:var(--white);
+  padding:12px 22px;border-radius:9px;text-decoration:none;
+  font-weight:700;font-size:14px;border:1.5px solid rgba(255,255,255,0.2);
+  display:inline-flex;align-items:center;gap:7px;transition:all .25s;
+}
+.btn-ghost:hover{border-color:var(--orange);color:var(--orange)}
+
+/* slider controls */
+.slide-dots{
+  position:absolute;bottom:20px;left:50%;transform:translateX(-50%);
+  display:flex;gap:8px;z-index:2;
+}
+.dot{
+  width:8px;height:8px;border-radius:50%;
+  background:rgba(255,255,255,0.3);cursor:pointer;transition:all .3s;
+}
+.dot.active{background:var(--orange);width:24px;border-radius:4px}
+.slide-arrow{
+  position:absolute;top:50%;transform:translateY(-50%);
+  background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);
+  color:var(--white);border-radius:50%;width:42px;height:42px;
+  display:grid;place-items:center;cursor:pointer;z-index:2;
+  font-size:18px;transition:all .2s;
+}
+.slide-arrow:hover{background:var(--orange);border-color:var(--orange)}
+.slide-arrow.prev{left:20px}
+.slide-arrow.next{right:20px}
+
+/* ══ SECTION COMMONS ══ */
+section{padding:70px 5%}
+.sw{max-width:1280px;margin:0 auto}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:36px}
+.sec-label{font-size:11px;font-weight:800;letter-spacing:3px;color:var(--orange);text-transform:uppercase;margin-bottom:8px}
+h2{font-size:clamp(26px,3.5vw,42px);font-weight:900;line-height:1.15}
+body.en h2{font-family:'Barlow Condensed',sans-serif;letter-spacing:-.5px}
+.sec-sub{font-size:15px;color:rgba(255,255,255,0.45);margin-top:8px;line-height:1.7}
+.see-all{
+  display:inline-flex;align-items:center;gap:6px;
+  color:var(--orange);text-decoration:none;font-weight:700;font-size:14px;
+  transition:gap .2s;
+}
+.see-all:hover{gap:10px}
+
+/* ══ CATEGORY CARDS ══ */
+.cats-sec{background:var(--dark2);padding:60px 5%}
+.cat-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.cat-card{
+  background:var(--dark3);border:1px solid rgba(255,255,255,0.07);
+  border-radius:var(--radius);padding:24px 16px;
+  text-align:center;cursor:pointer;
+  transition:all .3s;text-decoration:none;color:var(--white);
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+}
+.cat-card:hover,.cat-card.active{
+  background:var(--orange-dim);border-color:rgba(242,140,40,0.4);
+  transform:translateY(-4px);
+}
+.cat-icon{font-size:36px;line-height:1}
+.cat-name{font-size:13px;font-weight:700;line-height:1.3}
+.cat-count{font-size:11px;color:var(--orange);font-weight:600}
+
+/* ══ PRODUCTS ══ */
+.prods-sec{background:var(--dark)}
+.prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.prod-card{
+  background:var(--dark2);border:1px solid rgba(255,255,255,0.07);
+  border-radius:var(--radius);overflow:hidden;
+  transition:all .3s;cursor:pointer;position:relative;
+}
+.prod-card:hover{transform:translateY(-5px);border-color:rgba(242,140,40,0.3);box-shadow:0 20px 50px rgba(0,0,0,0.4)}
+.prod-badge{
+  position:absolute;top:12px;z-index:1;
+  background:var(--red);color:var(--white);
+  font-size:11px;font-weight:800;
+  padding:4px 10px;border-radius:20px;
+}
+body.ar .prod-badge{right:12px}
+body.en .prod-badge{left:12px}
+.prod-img{
+  width:100%;height:180px;
+  display:grid;place-items:center;
+  font-size:68px;
+  transition:transform .4s;
+  position:relative;overflow:hidden;
+}
+.prod-card:hover .prod-img{transform:scale(1.05)}
+.pi1{background:linear-gradient(135deg,#0d2244,#1a3f72)}
+.pi2{background:linear-gradient(135deg,#1a1208,#3d2a00)}
+.pi3{background:linear-gradient(135deg,#0a180a,#1a3a1a)}
+.pi4{background:linear-gradient(135deg,#1a0810,#4a1020)}
+.pi5{background:linear-gradient(135deg,#081a2a,#103858)}
+.pi6{background:linear-gradient(135deg,#1a1008,#3a2810)}
+.pi7{background:linear-gradient(135deg,#0e0e20,#20204a)}
+.pi8{background:linear-gradient(135deg,#0a1a10,#103020)}
+.prod-body{padding:16px}
+.prod-name{font-size:15px;font-weight:700;margin-bottom:6px;line-height:1.4}
+.prod-desc{font-size:12px;color:var(--gray);margin-bottom:12px;line-height:1.6}
+.prod-footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.prod-price{font-size:20px;font-weight:900;color:var(--orange)}
+.prod-price .cur{font-size:13px;font-weight:700}
+.prod-old{font-size:12px;color:var(--gray);text-decoration:line-through}
+.add-btn{
+  background:var(--orange);color:var(--white);
+  border:none;border-radius:8px;padding:9px 14px;
+  cursor:pointer;font-size:14px;font-weight:800;
+  transition:all .2s;display:flex;align-items:center;gap:6px;
+  white-space:nowrap;
+}
+body.ar .add-btn{font-family:'Tajawal',sans-serif}
+body.en .add-btn{font-family:'Barlow',sans-serif}
+.add-btn:hover{background:var(--orange2);transform:scale(1.05)}
+
+/* ══ PROMO BANNER ══ */
+.promo-sec{padding:0 5% 60px}
+.promo-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.promo-card{
+  border-radius:var(--radius);padding:36px 30px;
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  min-height:220px;text-decoration:none;color:var(--white);
+  transition:transform .3s;
+}
+.promo-card:hover{transform:scale(1.01)}
+.promo-card::before{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.75),transparent)}
+.promo-card .pe{position:absolute;top:20px;opacity:.15;font-size:120px;line-height:1}
+body.ar .promo-card .pe{left:16px}
+body.en .promo-card .pe{right:16px}
+.promo-card h3{position:relative;z-index:1;font-size:24px;font-weight:900;margin-bottom:8px}
+body.en .promo-card h3{font-family:'Barlow Condensed',sans-serif}
+.promo-card p{position:relative;z-index:1;font-size:14px;color:rgba(255,255,255,0.75)}
+.promo-card .pb{
+  position:relative;z-index:1;margin-top:16px;
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--orange);color:var(--white);
+  padding:10px 20px;border-radius:8px;font-size:13px;font-weight:800;
+  width:fit-content;transition:background .2s;
+}
+.promo-card:hover .pb{background:var(--orange2)}
+.pc1{background:linear-gradient(135deg,#0b1f40,#1a3f7a)}
+.pc2{background:linear-gradient(135deg,#1a0800,#4a1800)}
+
+/* ══ SERVICES ══ */
+.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px}
+.svc-card{
+  background:var(--dark2);border:1px solid rgba(255,255,255,0.07);
+  border-radius:var(--radius);padding:28px 22px;
+  transition:all .3s;
+}
+.svc-card:hover{border-color:rgba(242,140,40,0.3);transform:translateY(-5px)}
+.svc-ico{font-size:36px;margin-bottom:14px}
+.svc-title{font-size:18px;font-weight:800;margin-bottom:8px}
+body.en .svc-title{font-family:'Barlow Condensed',sans-serif;font-size:22px}
+.svc-desc{font-size:13px;color:var(--gray);line-height:1.7}
+
+/* ══ WHY STRIP ══ */
+.why-strip{background:var(--dark2);padding:50px 5%}
+.why-strip-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:1280px;margin:0 auto}
+.ws-item{display:flex;align-items:center;gap:14px;padding:20px;background:var(--dark3);border:1px solid rgba(255,255,255,0.07);border-radius:var(--radius-sm)}
+.ws-ico{font-size:28px;flex-shrink:0}
+.ws-title{font-size:15px;font-weight:700;margin-bottom:4px}
+.ws-desc{font-size:12px;color:var(--gray)}
+
+/* ══ CART DRAWER ══ */
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:1200;display:none;backdrop-filter:blur(4px)}
+.cart-overlay.open{display:block}
+.cart-drawer{
+  position:fixed;top:0;bottom:0;width:380px;max-width:95vw;
+  background:var(--dark2);z-index:1201;
+  display:flex;flex-direction:column;
+  transform:translateX(110%);transition:transform .35s;
+  border-left:1px solid rgba(255,255,255,0.08);
+}
+body.ar .cart-drawer{right:0;left:auto;border-left:none;border-right:1px solid rgba(255,255,255,0.08)}
+body.en .cart-drawer{left:0;right:auto}
+.cart-drawer.open{transform:translateX(0)!important}
+.cart-header{
+  padding:20px;display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid rgba(255,255,255,0.07);
+}
+.cart-header h3{font-size:20px;font-weight:800}
+body.en .cart-header h3{font-family:'Barlow Condensed',sans-serif;font-size:24px}
+.cart-close{background:rgba(255,255,255,0.07);border:none;color:var(--white);padding:8px 12px;border-radius:7px;cursor:pointer;font-size:18px}
+.cart-body{flex:1;overflow-y:auto;padding:16px}
+.cart-empty{text-align:center;padding:60px 20px;color:var(--gray)}
+.cart-empty .ce-ico{font-size:60px;margin-bottom:14px}
+.cart-item{
+  display:flex;gap:12px;align-items:flex-start;
+  background:var(--dark3);border-radius:var(--radius-sm);
+  padding:14px;margin-bottom:10px;
+  border:1px solid rgba(255,255,255,0.06);
+}
+.ci-img{
+  width:60px;height:60px;border-radius:8px;
+  display:grid;place-items:center;font-size:28px;flex-shrink:0;
+}
+.ci-info{flex:1}
+.ci-name{font-size:14px;font-weight:700;margin-bottom:4px;line-height:1.3}
+.ci-price{font-size:16px;font-weight:900;color:var(--orange)}
+.ci-controls{display:flex;align-items:center;gap:8px;margin-top:8px}
+.qty-btn{
+  background:rgba(255,255,255,0.08);border:none;
+  color:var(--white);width:28px;height:28px;
+  border-radius:6px;cursor:pointer;font-size:16px;
+  display:grid;place-items:center;transition:background .2s;
+}
+.qty-btn:hover{background:var(--orange)}
+.qty-val{font-size:14px;font-weight:700;min-width:24px;text-align:center}
+.ci-del{
+  background:rgba(239,68,68,0.1);border:none;
+  color:var(--red);padding:6px 10px;border-radius:7px;
+  cursor:pointer;font-size:14px;margin-top:8px;transition:background .2s;
+}
+.ci-del:hover{background:rgba(239,68,68,0.25)}
+.cart-footer{
+  padding:16px;border-top:1px solid rgba(255,255,255,0.07);
+  background:var(--dark3);
+}
+.cart-total{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.cart-total span{font-size:14px;color:var(--gray)}
+.cart-total strong{font-size:22px;font-weight:900;color:var(--orange)}
+.cart-vat{font-size:11px;color:var(--gray);margin-bottom:14px}
+.btn-checkout{
+  width:100%;padding:14px;
+  background:var(--green);color:var(--white);
+  border:none;border-radius:10px;
+  font-size:16px;font-weight:800;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:all .25s;margin-bottom:8px;
+}
+body.ar .btn-checkout{font-family:'Tajawal',sans-serif}
+body.en .btn-checkout{font-family:'Barlow',sans-serif}
+.btn-checkout:hover{background:#16a34a;transform:translateY(-1px)}
+.btn-wa-order{
+  width:100%;padding:13px;
+  background:#25d366;color:var(--white);
+  border:none;border-radius:10px;
+  font-size:15px;font-weight:800;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:all .25s;
+}
+body.ar .btn-wa-order{font-family:'Tajawal',sans-serif}
+body.en .btn-wa-order{font-family:'Barlow',sans-serif}
+.btn-wa-order:hover{background:#16a34a}
+
+/* ══ PRODUCT MODAL ══ */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:1300;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(6px)}
+.modal-overlay.open{display:flex}
+.modal{
+  background:var(--dark2);border:1px solid rgba(255,255,255,0.1);
+  border-radius:var(--radius);width:100%;max-width:700px;
+  max-height:90vh;overflow-y:auto;
+  animation:popIn .3s ease;
+}
+@keyframes popIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+.modal-close{
+  position:sticky;top:0;z-index:10;
+  display:flex;justify-content:flex-end;
+  padding:16px 16px 0;
+  background:var(--dark2);
+}
+.modal-close button{
+  background:rgba(255,255,255,0.08);border:none;
+  color:var(--white);padding:8px 14px;border-radius:8px;
+  cursor:pointer;font-size:20px;transition:background .2s;
+}
+.modal-close button:hover{background:rgba(255,255,255,0.15)}
+.modal-body{padding:0 26px 26px}
+.modal-img{
+  width:100%;height:220px;border-radius:12px;
+  display:grid;place-items:center;font-size:90px;
+  margin-bottom:22px;
+}
+.modal-title{font-size:26px;font-weight:900;margin-bottom:8px}
+body.en .modal-title{font-family:'Barlow Condensed',sans-serif;font-size:32px}
+.modal-price-row{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.modal-price{font-size:32px;font-weight:900;color:var(--orange)}
+.modal-old{font-size:16px;color:var(--gray);text-decoration:line-through}
+.modal-badge{background:var(--red);color:var(--white);padding:4px 12px;border-radius:20px;font-size:12px;font-weight:800}
+.modal-desc{font-size:15px;color:rgba(255,255,255,0.6);line-height:1.75;margin-bottom:22px}
+.modal-specs{background:var(--dark3);border-radius:10px;padding:18px;margin-bottom:22px}
+.modal-specs h4{font-size:14px;font-weight:700;color:var(--orange);margin-bottom:12px;letter-spacing:.5px}
+.spec-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.05);font-size:13px}
+.spec-row:last-child{border:none}
+.spec-row span:first-child{color:var(--gray)}
+.spec-row span:last-child{font-weight:600}
+.modal-actions{display:flex;gap:12px;flex-wrap:wrap}
+.modal-qty{display:flex;align-items:center;gap:10px;background:var(--dark3);border-radius:9px;padding:8px 14px}
+.modal-qty label{font-size:13px;font-weight:600;color:var(--gray)}
+.modal-qty .qty-btn{width:32px;height:32px}
+.modal-qty .qty-val{font-size:16px}
+.btn-add-modal{flex:1}
+
+/* ══ CONTACT ══ */
+.contact-sec{background:var(--dark2)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:50px;margin-top:44px}
+.info-cards{display:flex;flex-direction:column;gap:13px}
+.info-card{display:flex;gap:14px;align-items:flex-start;background:var(--dark3);border:1px solid rgba(255,255,255,0.07);border-radius:var(--radius-sm);padding:17px 15px;transition:all .3s}
+.info-card:hover{border-color:rgba(242,140,40,0.3)}
+.ic-ico{min-width:40px;height:40px;background:var(--orange-dim);border:1px solid rgba(242,140,40,0.2);border-radius:9px;display:grid;place-items:center;font-size:17px}
+.ic-label{font-size:11px;color:var(--orange);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:3px}
+.ic-val{font-size:14px;font-weight:600}
+.ic-val a{color:var(--white);text-decoration:none}
+.ic-val a:hover{color:var(--orange)}
+.form-box{background:var(--dark3);border:1px solid rgba(255,255,255,0.07);border-radius:var(--radius);padding:30px}
+.form-box h3{font-size:22px;font-weight:900;margin-bottom:20px}
+body.en .form-box h3{font-family:'Barlow Condensed',sans-serif;font-size:26px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.fg{display:flex;flex-direction:column;gap:6px;margin-bottom:13px}
+.fg label{font-size:12px;font-weight:700;color:rgba(255,255,255,0.45)}
+.fg input,.fg select,.fg textarea{
+  background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.09);
+  border-radius:8px;color:var(--white);font-size:14px;padding:11px 14px;outline:none;transition:border-color .2s;
+}
+body.ar .fg input,.fg select,body.ar .fg textarea{font-family:'Tajawal',sans-serif;direction:rtl}
+body.en .fg input,.fg select,body.en .fg textarea{font-family:'Barlow',sans-serif;direction:ltr}
+.fg input::placeholder,.fg textarea::placeholder{color:rgba(255,255,255,0.18)}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--orange)}
+.fg select option{background:var(--dark2)}
+.fg textarea{resize:vertical;min-height:100px}
+.btn-submit{
+  width:100%;padding:13px;background:var(--orange);color:var(--white);
+  border:none;border-radius:9px;font-size:16px;font-weight:800;
+  cursor:pointer;transition:all .25s;
+}
+body.ar .btn-submit{font-family:'Tajawal',sans-serif}
+body.en .btn-submit{font-family:'Barlow',sans-serif}
+.btn-submit:hover{background:var(--orange2);transform:translateY(-2px)}
+.form-ok{display:none;text-align:center;padding:28px;color:var(--green);font-size:17px;font-weight:700}
+
+/* ══ FOOTER ══ */
+footer{background:#040810;padding:50px 5% 24px;border-top:1px solid rgba(255,255,255,0.05)}
+.foot-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:36px;max-width:1280px;margin:0 auto 36px}
+.foot-about p{font-size:13px;color:var(--gray);line-height:1.75;margin-top:14px}
+.foot-col h4{font-size:11px;font-weight:800;letter-spacing:2px;color:var(--orange);text-transform:uppercase;margin-bottom:13px}
+.foot-col ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.foot-col ul a{text-decoration:none;color:var(--gray);font-size:13px;transition:color .2s;display:flex;align-items:center;gap:7px}
+.foot-col ul a:hover{color:var(--orange)}
+.foot-bottom{border-top:1px solid rgba(255,255,255,0.05);padding-top:20px;max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.foot-bottom p{font-size:12px;color:rgba(255,255,255,0.22)}
+.hl{color:var(--orange);font-weight:700}
+
+/* ══ WA FLOAT ══ */
+.wa{
+  position:fixed;bottom:24px;z-index:800;
+  width:54px;height:54px;background:#25d366;border-radius:50%;
+  display:grid;place-items:center;
+  box-shadow:0 8px 24px rgba(37,211,102,0.4);
+  text-decoration:none;animation:wb 2.5s infinite;transition:transform .25s;
+}
+body.ar .wa{left:24px}
+body.en .wa{right:24px}
+.wa:hover{transform:scale(1.12);animation:none}
+.wa svg{width:26px;height:26px;fill:white}
+@keyframes wb{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+/* ══ TOAST ══ */
+.toast{
+  position:fixed;bottom:90px;z-index:2000;
+  background:var(--green);color:var(--white);
+  padding:12px 22px;border-radius:50px;
+  font-size:14px;font-weight:700;
+  display:flex;align-items:center;gap:8px;
+  transform:translateY(80px);opacity:0;
+  transition:all .3s;pointer-events:none;
+}
+body.ar .toast{left:50%;transform:translateX(-50%) translateY(80px)}
+body.en .toast{left:50%;transform:translateX(-50%) translateY(80px)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)!important}
+
+/* ══ SCROLL REVEAL ══ */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .55s ease,transform .55s ease}
+.reveal.vis{opacity:1;transform:translateY(0)}
+
+/* ══ RESPONSIVE ══ */
+@media(max-width:1080px){
+  .cat-grid{grid-template-columns:repeat(3,1fr)}
+  .prod-grid{grid-template-columns:repeat(3,1fr)}
+  .svc-grid{grid-template-columns:repeat(2,1fr)}
+  .why-strip-grid{grid-template-columns:repeat(2,1fr)}
+  .foot-top{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .topbar{display:none}
+  .nav-search{display:none}
+  .nav-contact-btn{display:none}
+  .ham{display:flex}
+  .cat-nav{display:none}
+  .hero{height:420px}
+  .cat-grid{grid-template-columns:repeat(3,1fr)}
+  .prod-grid{grid-template-columns:repeat(2,1fr)}
+  .promo-grid{grid-template-columns:1fr}
+  .svc-grid{grid-template-columns:1fr 1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .frow{grid-template-columns:1fr}
+}
+@media(max-width:500px){
+  section{padding:50px 5%}
+  .cat-grid{grid-template-columns:repeat(2,1fr)}
+  .prod-grid{grid-template-columns:1fr 1fr}
+  .why-strip-grid{grid-template-columns:1fr}
+  .svc-grid{grid-template-columns:1fr}
+  .foot-top{grid-template-columns:1fr}
+  .slide-content h1{font-size:26px}
+}
+</style>
+</head>
+<body class="ar">
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/966548940393" class="wa" target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16 3C9 3 3 9 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.7C11.6 28.4 13.8 29 16 29c7 0 13-6 13-13S23 3 16 3zm0 24c-2 0-4-.5-5.7-1.5l-.4-.2-4 1 1-3.9-.3-.4C5.5 20.2 5 18.1 5 16c0-6.1 5-11 11-11s11 4.9 11 11-4.9 11-11 11zm6-8.1c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.6-.1-.2-.7-1.6-1-2.2-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2 3 4.8 4.2.7.3 1.2.4 1.6.5.7.2 1.3.2 1.8.1.6-.1 1.9-.8 2.1-1.5.2-.7.2-1.3.2-1.4 0-.2-.2-.3-.5-.4z"/></svg>
+</a>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✅ <span id="toastMsg"></span></div>
+
+<!-- CART OVERLAY -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+
+<!-- CART DRAWER -->
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h3 data-ar="سلة المشتريات 🛒" data-en="Shopping Cart 🛒"></h3>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-body" id="cartBody">
+    <div class="cart-empty" id="cartEmpty">
+      <div class="ce-ico">🛒</div>
+      <p data-ar="سلتك فارغة" data-en="Your cart is empty"></p>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total">
+      <span data-ar="الإجمالي" data-en="Total"></span>
+      <strong id="cartTotal">0 <span data-ar="ر.س" data-en="SAR"></span></strong>
+    </div>
+    <p class="cart-vat" data-ar="* السعر شامل ضريبة القيمة المضافة 15%" data-en="* Price includes 15% VAT"></p>
+    <button class="btn-checkout" onclick="whatsappOrder()">
+      💬 <span data-ar="اطلب عبر واتساب" data-en="Order via WhatsApp"></span>
+    </button>
+    <button class="btn-wa-order" onclick="callOrder()">
+      📞 <span data-ar="اتصل لتأكيد الطلب" data-en="Call to Confirm Order"></span>
+    </button>
+  </div>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modalBox">
+    <div class="modal-close"><button onclick="closeModal()">✕</button></div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- MOBILE OVERLAY -->
+<div class="mob-overlay" id="mobOverlay" onclick="closeMob()"></div>
+
+<!-- MOBILE MENU -->
+<div class="mob-menu" id="mobMenu">
+  <button class="mob-close" onclick="closeMob()">✕ <span data-ar="إغلاق" data-en="Close"></span></button>
+  <h4 data-ar="الأقسام" data-en="Categories"></h4>
+  <a href="#" onclick="filterCat('all');closeMob()"><span>🏪</span><span data-ar="جميع المنتجات" data-en="All Products"></span></a>
+  <a href="#" onclick="filterCat('switches');closeMob()"><span>🔌</span><span data-ar="مفاتيح وأفياش" data-en="Switches & Sockets"></span></a>
+  <a href="#" onclick="filterCat('lighting');closeMob()"><span>💡</span><span data-ar="إنارة وLED" data-en="Lighting & LED"></span></a>
+  <a href="#" onclick="filterCat('cables');closeMob()"><span>🔋</span><span data-ar="أسلاك وكابلات" data-en="Cables & Wires"></span></a>
+  <a href="#" onclick="filterCat('breakers');closeMob()"><span>⚡</span><span data-ar="قواطع كهربائية" data-en="Circuit Breakers"></span></a>
+  <a href="#" onclick="filterCat('fans');closeMob()"><span>🌀</span><span data-ar="مراوح وتهوية" data-en="Fans & Ventilation"></span></a>
+  <a href="#" onclick="filterCat('tools');closeMob()"><span>🔧</span><span data-ar="أدوات ومعدات" data-en="Tools & Equipment"></span></a>
+  <h4 data-ar="روابط" data-en="Links"></h4>
+  <a href="#services" onclick="closeMob()"><span>🛠️</span><span data-ar="خدماتنا" data-en="Services"></span></a>
+  <a href="#contact" onclick="closeMob()"><span>📞</span><span data-ar="تواصل معنا" data-en="Contact Us"></span></a>
+  <div class="mob-lang-btn" onclick="toggleLang();closeMob()">
+    🌐 <span id="mobLangTxt">English</span>
+  </div>
+</div>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="tb-links">
+    <a href="tel:0568181300">📞 0568181300</a>
+    <a href="tel:0555884070">📞 0555884070</a>
+    <a href="https://wa.me/966548940393" target="_blank">💬 WhatsApp: +966548940393</a>
+  </div>
+  <span data-ar="📍 الطائف — حي السلامة | الاثنين - السبت: 8ص - 9م" data-en="📍 Taif — Al-Salamah | Mon–Sat: 8AM–9PM"></span>
+</div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="ham" onclick="openMob()"><span></span><span></span><span></span></div>
+  <a href="#" class="logo">
+    <div class="logo-bolt">⚡</div>
+    <div class="logo-name">
+      <strong data-ar="طيف السلامة" data-en="Tayf Alsalamah"></strong>
+      <span data-ar="للكهرباء والإضاءة" data-en="Electricity & Lighting"></span>
+    </div>
+  </a>
+  <div class="nav-search">
+    <input type="text" id="searchInput" data-ar-ph="ابحث عن منتج..." data-en-ph="Search products..." oninput="searchProducts(this.value)"/>
+    <button onclick="searchProducts(document.getElementById('searchInput').value)">🔍</button>
+  </div>
+  <div class="nav-actions">
+    <button class="lang-btn" onclick="toggleLang()">
+      <span id="langFlag">🇬🇧</span>
+      <span id="langTxt">English</span>
+    </button>
+    <div class="cart-btn" onclick="toggleCart()">
+      🛒
+      <span class="cart-btn-label" data-ar="السلة" data-en="Cart"></span>
+      <span class="cart-count" id="cartCount">0</span>
+    </div>
+    <a href="#contact" class="nav-contact-btn" data-ar="📞 تواصل معنا" data-en="📞 Contact Us"></a>
+  </div>
+</nav>
+
+<!-- CATEGORY NAV -->
+<div class="cat-nav">
+  <a href="#" class="active" onclick="filterCat('all');return false" data-ar="🏪 الكل" data-en="🏪 All"></a>
+  <a href="#" onclick="filterCat('switches');return false" data-ar="🔌 مفاتيح وأفياش" data-en="🔌 Switches & Sockets"></a>
+  <a href="#" onclick="filterCat('lighting');return false" data-ar="💡 إنارة وLED" data-en="💡 Lighting & LED"></a>
+  <a href="#" onclick="filterCat('cables');return false" data-ar="🔋 أسلاك وكابلات" data-en="🔋 Cables & Wires"></a>
+  <a href="#" onclick="filterCat('breakers');return false" data-ar="⚡ قواطع كهربائية" data-en="⚡ Circuit Breakers"></a>
+  <a href="#" onclick="filterCat('fans');return false" data-ar="🌀 مراوح وتهوية" data-en="🌀 Fans & Ventilation"></a>
+  <a href="#" onclick="filterCat('tools');return false" data-ar="🔧 أدوات ومعدات" data-en="🔧 Tools & Equipment"></a>
+</div>
+
+<!-- HERO SLIDER -->
+<div class="hero">
+  <div class="slides" id="slides">
+    <div class="slide slide-1">
+      <div class="slide-emoji">💡</div>
+      <div class="slide-content">
+        <div class="slide-badge"><span class="live-dot" style="width:7px;height:7px;background:#22c55e;border-radius:50%;box-shadow:0 0 8px #22c55e;display:inline-block"></span> <span data-ar="عروض خاصة" data-en="Special Offers"></span></div>
+        <h1 data-ar="حلول إنارة LED<br/>احترافية وموفرة" data-en="Professional LED<br/>Lighting Solutions"></h1>
+        <p data-ar="أحدث تقنيات الإضاءة بأسعار تنافسية. توفير حتى 80% في استهلاك الطاقة." data-en="Latest lighting technology at competitive prices. Save up to 80% on energy consumption."></p>
+        <div class="slide-btns">
+          <a href="#products" class="btn-orange" data-ar="🛒 تسوق الآن" data-en="🛒 Shop Now"></a>
+          <a href="#contact" class="btn-ghost" data-ar="استفسر عن سعر" data-en="Request a Quote"></a>
+        </div>
+      </div>
+    </div>
+    <div class="slide slide-2">
+      <div class="slide-emoji">🔌</div>
+      <div class="slide-content">
+        <div class="slide-badge">⭐ <span data-ar="الأكثر مبيعاً" data-en="Best Sellers"></span></div>
+        <h1 data-ar="مفاتيح وأفياش<br/>بتصاميم عصرية" data-en="Modern Switches &<br/>Smart Sockets"></h1>
+        <p data-ar="مجموعة واسعة من المفاتيح والأفياش الفاخرة لمنزلك ومشروعك." data-en="A wide range of premium switches and sockets for homes and businesses."></p>
+        <div class="slide-btns">
+          <a href="#" class="btn-orange" onclick="filterCat('switches');return false" data-ar="🛒 تصفح المنتجات" data-en="🛒 Browse Products"></a>
+          <a href="https://wa.me/966548940393" target="_blank" class="btn-ghost">💬 WhatsApp</a>
+        </div>
+      </div>
+    </div>
+    <div class="slide slide-3">
+      <div class="slide-emoji">⚡</div>
+      <div class="slide-content">
+        <div class="slide-badge">🛠️ <span data-ar="خدمات احترافية" data-en="Professional Services"></span></div>
+        <h1 data-ar="تركيب وصيانة<br/>كهربائية متكاملة" data-en="Complete Electrical<br/>Installation & Maintenance"></h1>
+        <p data-ar="فريق متخصص لتركيب جميع المنتجات وتقديم الاستشارات الكهربائية في الطائف." data-en="Specialized team for installation and electrical consultations across Taif."></p>
+        <div class="slide-btns">
+          <a href="#services" class="btn-orange" data-ar="🔧 خدماتنا" data-en="🔧 Our Services"></a>
+          <a href="#contact" class="btn-ghost" data-ar="احجز موعداً" data-en="Book Appointment"></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-arrow prev" onclick="prevSlide()">‹</div>
+  <div class="slide-arrow next" onclick="nextSlide()">›</div>
+  <div class="slide-dots">
+    <div class="dot active" onclick="goSlide(0)"></div>
+    <div class="dot" onclick="goSlide(1)"></div>
+    <div class="dot" onclick="goSlide(2)"></div>
+  </div>
+</div>
+
+<!-- WHY STRIP -->
+<div class="why-strip">
+  <div class="why-strip-grid">
+    <div class="ws-item reveal">
+      <div class="ws-ico">🚚</div>
+      <div><div class="ws-title" data-ar="توصيل سريع في الطائف" data-en="Fast Delivery in Taif"></div><div class="ws-desc" data-ar="توصيل للمنزل والمشاريع" data-en="Home & project delivery"></div></div>
+    </div>
+    <div class="ws-item reveal">
+      <div class="ws-ico">✅</div>
+      <div><div class="ws-title" data-ar="ضمان على جميع المنتجات" data-en="Warranty on All Products"></div><div class="ws-desc" data-ar="ضمان من سنة إلى 3 سنوات" data-en="1 to 3 years warranty"></div></div>
+    </div>
+    <div class="ws-item reveal">
+      <div class="ws-ico">💰</div>
+      <div><div class="ws-title" data-ar="أسعار تنافسية" data-en="Competitive Prices"></div><div class="ws-desc" data-ar="أفضل الأسعار في السوق" data-en="Best prices in the market"></div></div>
+    </div>
+    <div class="ws-item reveal">
+      <div class="ws-ico">🛠️</div>
+      <div><div class="ws-title" data-ar="تركيب احترافي" data-en="Professional Installation"></div><div class="ws-desc" data-ar="فريق متخصص للتركيب" data-en="Specialized installation team"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="cats-sec" id="categories">
+  <div class="sw">
+    <div class="sec-head">
+      <div>
+        <div class="sec-label" data-ar="تصفح حسب القسم" data-en="Browse by Category"></div>
+        <h2 data-ar="أقسام المنتجات" data-en="Product Categories"></h2>
+      </div>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card active reveal" onclick="filterCat('all')">
+        <div class="cat-icon">🏪</div>
+        <div class="cat-name" data-ar="جميع المنتجات" data-en="All Products"></div>
+        <div class="cat-count" data-ar="24 منتج" data-en="24 products"></div>
+      </div>
+      <div class="cat-card reveal" onclick="filterCat('switches')">
+        <div class="cat-icon">🔌</div>
+        <div class="cat-name" data-ar="مفاتيح وأفياش" data-en="Switches & Sockets"></div>
+        <div class="cat-count" data-ar="6 منتجات" data-en="6 products"></div>
+      </div>
+      <div class="cat-card reveal" onclick="filterCat('lighting')">
+        <div class="cat-icon">💡</div>
+        <div class="cat-name" data-ar="إنارة وLED" data-en="Lighting & LED"></div>
+        <div class="cat-count" data-ar="6 منتجات" data-en="6 products"></div>
+      </div>
+      <div class="cat-card reveal" onclick="filterCat('cables')">
+        <div class="cat-icon">🔋</div>
+        <div class="cat-name" data-ar="أسلاك وكابلات" data-en="Cables & Wires"></div>
+        <div class="cat-count" data-ar="4 منتجات" data-en="4 products"></div>
+      </div>
+      <div class="cat-card reveal" onclick="filterCat('breakers')">
+        <div class="cat-icon">⚡</div>
+        <div class="cat-name" data-ar="قواطع كهربائية" data-en="Circuit Breakers"></div>
+        <div class="cat-count" data-ar="4 منتجات" data-en="4 products"></div>
+      </div>
+      <div class="cat-card reveal" onclick="filterCat('fans')">
+        <div class="cat-icon">🌀</div>
+        <div class="cat-name" data-ar="مراوح وتهوية" data-en="Fans & Ventilation"></div>
+        <div class="cat-count" data-ar="4 منتجات" data-en="4 products"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="prods-sec" id="products">
+  <div class="sw">
+    <div class="sec-head">
+      <div>
+        <div class="sec-label" data-ar="كتالوج المنتجات" data-en="Product Catalog"></div>
+        <h2 id="prodHeading" data-ar="جميع المنتجات" data-en="All Products"></h2>
+        <p class="sec-sub" id="prodSubheading" data-ar="منتجات كهربائية عالية الجودة بأسعار تنافسية" data-en="High-quality electrical products at competitive prices"></p>
+      </div>
+      <a href="#" class="see-all" onclick="filterCat('all');return false" data-ar="عرض الكل ←" data-en="View All →"></a>
+    </div>
+    <div class="prod-grid" id="prodGrid"></div>
+    <div id="noResults" style="display:none;text-align:center;padding:60px 20px;color:var(--gray)">
+      <div style="font-size:50px;margin-bottom:14px">🔍</div>
+      <p data-ar="لا توجد منتجات مطابقة للبحث" data-en="No products match your search"></p>
+    </div>
+  </div>
+</section>
+
+<!-- PROMO BANNERS -->
+<section class="prods-sec" style="padding-top:0">
+  <div class="sw">
+    <div class="promo-grid">
+      <a href="#" class="promo-card pc1 reveal" onclick="filterCat('lighting');return false">
+        <div class="pe">💡</div>
+        <h3 data-ar="خصم 20% على إنارة LED" data-en="20% Off LED Lighting"></h3>
+        <p data-ar="عروض خاصة على جميع منتجات الإنارة هذا الشهر" data-en="Special offers on all lighting products this month"></p>
+        <div class="pb" data-ar="🛒 تسوق الآن" data-en="🛒 Shop Now"></div>
+      </a>
+      <a href="#contact" class="promo-card pc2 reveal">
+        <div class="pe">🔧</div>
+        <h3 data-ar="خدمة تركيب مجانية" data-en="Free Installation Service"></h3>
+        <p data-ar="عند شراء منتجات بقيمة 500 ريال وأكثر" data-en="On purchases of 500 SAR or more"></p>
+        <div class="pb" data-ar="📞 تواصل معنا" data-en="📞 Contact Us"></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section style="background:var(--dark2)" id="services">
+  <div class="sw">
+    <div class="sec-label" data-ar="ماذا نقدم أيضاً" data-en="We Also Offer"></div>
+    <h2 data-ar="خدماتنا الكهربائية" data-en="Our Electrical Services"></h2>
+    <div class="svc-grid">
+      <div class="svc-card reveal">
+        <div class="svc-ico">⚡</div>
+        <div class="svc-title" data-ar="التمديدات الكهربائية" data-en="Electrical Installation"></div>
+        <p class="svc-desc" data-ar="تمديد كامل للمنشآت الجديدة وفق معايير السلامة السعودية." data-en="Complete installation for new constructions per Saudi safety standards."></p>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-ico">🔌</div>
+        <div class="svc-title" data-ar="التوصيل وإعادة التوصيل" data-en="Wiring & Rewiring"></div>
+        <p class="svc-desc" data-ar="تمديد أسلاك جديدة وإعادة توصيل المنشآت القديمة بأسلاك حديثة." data-en="New wiring and rewiring of older properties with modern cables."></p>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-ico">💡</div>
+        <div class="svc-title" data-ar="تركيب الإنارة" data-en="Lighting Installation"></div>
+        <p class="svc-desc" data-ar="تركيب جميع أنواع الإنارة الداخلية والخارجية بأحدث التقنيات." data-en="Installation of all indoor and outdoor lighting with latest technology."></p>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-ico">🔍</div>
+        <div class="svc-title" data-ar="كشف الأعطال وإصلاحها" data-en="Fault Detection & Repair"></div>
+        <p class="svc-desc" data-ar="تشخيص دقيق وسريع لجميع الأعطال الكهربائية وحلها فوراً." data-en="Precise and fast diagnosis of all electrical faults with immediate resolution."></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-sec" id="contact">
+  <div class="sw">
+    <div class="sec-label" data-ar="تواصل معنا" data-en="Contact Us"></div>
+    <h2 data-ar="اطلب أو استفسر الآن" data-en="Order or Inquire Now"></h2>
+    <p class="sec-sub" data-ar="للطلبات والاستفسارات عن المنتجات والخدمات — نرد في أقل من ساعتين" data-en="For orders and product/service inquiries — we respond within 2 hours"></p>
+    <div class="contact-grid">
+      <div class="info-cards">
+        <div class="info-card reveal">
+          <div class="ic-ico">📞</div>
+          <div>
+            <div class="ic-label" data-ar="أرقام الهاتف" data-en="Phone Numbers"></div>
+            <div class="ic-val"><a href="tel:0568181300">0568181300</a><br/><a href="tel:0555884070">0555884070</a></div>
+          </div>
+        </div>
+        <div class="info-card reveal">
+          <div class="ic-ico">💬</div>
+          <div>
+            <div class="ic-label">WhatsApp</div>
+            <div class="ic-val"><a href="https://wa.me/966548940393" target="_blank" style="color:var(--orange)">+966548940393</a></div>
+          </div>
+        </div>
+        <div class="info-card reveal">
+          <div class="ic-ico">✉️</div>
+          <div>
+            <div class="ic-label" data-ar="البريد الإلكتروني" data-en="Email"></div>
+            <div class="ic-val"><a href="mailto:tayfalsalamah@gmail.com">tayfalsalamah@gmail.com</a></div>
+          </div>
+        </div>
+        <div class="info-card reveal">
+          <div class="ic-ico">📍</div>
+          <div>
+            <div class="ic-label" data-ar="الموقع" data-en="Location"></div>
+            <div class="ic-val" data-ar="الطائف — حي السلامة، المملكة العربية السعودية" data-en="Taif — Al-Salamah District, Saudi Arabia"></div>
+          </div>
+        </div>
+      </div>
+      <div class="form-box">
+        <h3 data-ar="أرسل استفسارك" data-en="Send Your Inquiry"></h3>
+        <form id="cForm" onsubmit="submitForm(event)">
+          <div class="frow">
+            <div class="fg">
+              <label data-ar="الاسم *" data-en="Name *"></label>
+              <input type="text" data-ar-ph="اسمك الكريم" data-en-ph="Your name" required/>
+            </div>
+            <div class="fg">
+              <label data-ar="الجوال *" data-en="Phone *"></label>
+              <input type="tel" placeholder="05XXXXXXXX" required/>
+            </div>
+          </div>
+          <div class="fg">
+            <label data-ar="الموضوع" data-en="Subject"></label>
+            <select>
+              <option data-ar="استفسار عن منتج" data-en="Product Inquiry"></option>
+              <option data-ar="طلب خدمة تركيب" data-en="Installation Service Request"></option>
+              <option data-ar="طلب عرض سعر" data-en="Request a Quote"></option>
+              <option data-ar="شكوى أو ملاحظة" data-en="Complaint or Feedback"></option>
+            </select>
+          </div>
+          <div class="fg">
+            <label data-ar="الرسالة" data-en="Message"></label>
+            <textarea data-ar-ph="اكتب استفسارك أو طلبك هنا..." data-en-ph="Write your inquiry or request here..."></textarea>
+          </div>
+          <button type="submit" class="btn-submit" data-ar="⚡ إرسال" data-en="⚡ Send"></button>
+        </form>
+        <div class="form-ok" id="fOk" data-ar="✅ تم استلام رسالتك! سنتواصل معك قريباً." data-en="✅ Message received! We'll contact you shortly."></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-top">
+    <div class="foot-about">
+      <a href="#" class="logo">
+        <div class="logo-bolt">⚡</div>
+        <div class="logo-name">
+          <strong data-ar="طيف السلامة" data-en="Tayf Alsalamah"></strong>
+          <span data-ar="للكهرباء والإضاءة" data-en="Electricity & Lighting"></span>
+        </div>
+      </a>
+      <p data-ar="متجر متخصص في المواد الكهربائية والإنارة في الطائف. نوفر أفضل المنتجات مع خدمات التركيب والصيانة الاحترافية." data-en="Specialized store for electrical materials and lighting in Taif. We offer the best products with professional installation and maintenance services."></p>
+    </div>
+    <div class="foot-col">
+      <h4 data-ar="أقسام المتجر" data-en="Store Sections"></h4>
+      <ul>
+        <li><a href="#" onclick="filterCat('switches')"><span>🔌</span><span data-ar="مفاتيح وأفياش" data-en="Switches & Sockets"></span></a></li>
+        <li><a href="#" onclick="filterCat('lighting')"><span>💡</span><span data-ar="إنارة وLED" data-en="Lighting & LED"></span></a></li>
+        <li><a href="#" onclick="filterCat('cables')"><span>🔋</span><span data-ar="أسلاك وكابلات" data-en="Cables & Wires"></span></a></li>
+        <li><a href="#" onclick="filterCat('breakers')"><span>⚡</span><span data-ar="قواطع كهربائية" data-en="Circuit Breakers"></span></a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4 data-ar="روابط مهمة" data-en="Quick Links"></h4>
+      <ul>
+        <li><a href="#products"><span>🏪</span><span data-ar="جميع المنتجات" data-en="All Products"></span></a></li>
+        <li><a href="#services"><span>🛠️</span><span data-ar="خدماتنا" data-en="Services"></span></a></li>
+        <li><a href="#contact"><span>📞</span><span data-ar="تواصل معنا" data-en="Contact Us"></span></a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4 data-ar="تواصل معنا" data-en="Contact"></h4>
+      <ul>
+        <li><a href="tel:0568181300"><span>📞</span>0568181300</a></li>
+        <li><a href="tel:0555884070"><span>📞</span>0555884070</a></li>
+        <li><a href="https://wa.me/966548940393" target="_blank"><span>💬</span>+966548940393</a></li>
+        <li><a href="mailto:tayfalsalamah@gmail.com"><span>✉️</span>tayfalsalamah@gmail.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <p>© 2025 <span class="hl" data-ar="شركة طيف السلامة للكهرباء" data-en="Tayf Alsalamah Electricity Corp."></span>. <span data-ar="جميع الحقوق محفوظة" data-en="All rights reserved"></span>.</p>
+    <p data-ar="الطائف · حي السلامة · المملكة العربية السعودية" data-en="Taif · Al-Salamah · Saudi Arabia"></p>
+  </div>
+</footer>
+
+<script>
+// ══════════════════════════════════════════
+// PRODUCTS DATA
+// ══════════════════════════════════════════
+const PRODUCTS = [
+  // SWITCHES
+  {id:1,cat:'switches',icon:'🔌',bg:'pi1',
+   ar:{name:'مفتاح كهربائي فردي فاخر',desc:'مفتاح تشغيل وإيقاف بتصميم عصري أبيض لامع',badge:'الأكثر مبيعاً',specs:[['النوع','مفتاح فردي'],['الجهد','250V'],['التيار','16A'],['اللون','أبيض']]},
+   en:{name:'Luxury Single Switch',desc:'Modern white gloss on/off switch for elegant interiors',badge:'Best Seller',specs:[['Type','Single Switch'],['Voltage','250V'],['Current','16A'],['Color','White']]},
+   price:25,old:35},
+  {id:2,cat:'switches',icon:'🔌',bg:'pi2',
+   ar:{name:'فيشة مع USB مزدوجة',desc:'فيشة كهربائية مع منافذ USB سريعة الشحن',badge:'جديد',specs:[['النوع','فيشة + USB'],['USB','Type A + C'],['الجهد','250V'],['الحماية','IP44']]},
+   en:{name:'Socket with Dual USB',desc:'Power socket with fast-charging USB Type A and C ports',badge:'New',specs:[['Type','Socket + USB'],['USB','Type A + C'],['Voltage','250V'],['Protection','IP44']]},
+   price:65,old:85},
+  {id:3,cat:'switches',icon:'🔌',bg:'pi3',
+   ar:{name:'مفتاح ثنائي مع مؤشر',desc:'مفتاح مزدوج مع مؤشر ضوئي للتحكم في إضاءتين',badge:null,specs:[['النوع','مفتاح ثنائي'],['المؤشر','LED أزرق'],['الجهد','250V'],['التيار','16A']]},
+   en:{name:'Double Switch with Indicator',desc:'Dual switch with blue LED indicator for two light circuits',badge:null,specs:[['Type','Double Switch'],['Indicator','Blue LED'],['Voltage','250V'],['Current','16A']]},
+   price:38,old:null},
+  {id:4,cat:'switches',icon:'🔌',bg:'pi4',
+   ar:{name:'لوحة مفاتيح 3 وحدات',desc:'لوحة ثلاثية شاملة مفتاح + فيشة + USB بتصميم موحد',badge:'عرض',specs:[['الوحدات','3'],['مكونات','مفتاح، فيشة، USB'],['اللون','أبيض ذهبي'],['الجهد','250V']]},
+   en:{name:'3-Unit Switch Panel',desc:'Triple panel: switch + socket + USB in unified modern design',badge:'Deal',specs:[['Units','3'],['Components','Switch, Socket, USB'],['Color','White Gold'],['Voltage','250V']]},
+   price:120,old:160},
+  // LIGHTING
+  {id:5,cat:'lighting',icon:'💡',bg:'pi5',
+   ar:{name:'داون لايت LED 12W',desc:'إضاءة سقفية مدمجة بقوة 12 واط وضوء أبيض بارد',badge:'الأكثر مبيعاً',specs:[['القدرة','12W'],['التدفق الضوئي','1080 lm'],['اللون','6500K أبيض بارد'],['العمر الافتراضي','25,000 ساعة']]},
+   en:{name:'12W LED Downlight',desc:'Recessed ceiling light 12W cool white, energy efficient',badge:'Best Seller',specs:[['Power','12W'],['Luminous Flux','1080 lm'],['Color Temp','6500K Cool White'],['Lifespan','25,000 hours']]},
+   price:45,old:60},
+  {id:6,cat:'lighting',icon:'💡',bg:'pi6',
+   ar:{name:'شريط LED RGB ذكي',desc:'شريط إضاءة ملون قابل للتحكم عبر الهاتف 5 أمتار',badge:'جديد',specs:[['الطول','5 متر'],['الألوان','RGB + أبيض'],['التحكم','واي فاي + بلوتوث'],['الجهد','12V']]},
+   en:{name:'Smart RGB LED Strip',desc:'Color LED strip app-controlled, 5 meters, millions of colors',badge:'New',specs:[['Length','5 meters'],['Colors','RGB + White'],['Control','WiFi + Bluetooth'],['Voltage','12V']]},
+   price:95,old:130},
+  {id:7,cat:'lighting',icon:'💡',bg:'pi7',
+   ar:{name:'كشاف LED خارجي 30W',desc:'كشاف مقاوم للمياه للمواقف والحدائق والواجهات',badge:null,specs:[['القدرة','30W'],['الحماية','IP65'],['التدفق الضوئي','2700 lm'],['الزاوية','120°']]},
+   en:{name:'30W Outdoor LED Floodlight',desc:'Waterproof LED floodlight for parking, gardens and facades',badge:null,specs:[['Power','30W'],['Protection','IP65'],['Luminous Flux','2700 lm'],['Angle','120°']]},
+   price:75,old:100},
+  {id:8,cat:'lighting',icon:'💡',bg:'pi8',
+   ar:{name:'بانل سقفي LED 24W',desc:'بانل مربع للمكاتب والمحلات بإنارة ناعمة منتظمة',badge:'عرض',specs:[['القدرة','24W'],['المقاس','60×60 سم'],['اللون','4000K أبيض طبيعي'],['العمر','30,000 ساعة']]},
+   en:{name:'24W LED Panel Light',desc:'Square LED panel for offices and shops with uniform soft light',badge:'Deal',specs:[['Power','24W'],['Size','60×60 cm'],['Color Temp','4000K Natural White'],['Lifespan','30,000 hours']]},
+   price:130,old:170},
+  // CABLES
+  {id:9,cat:'cables',icon:'🔋',bg:'pi1',
+   ar:{name:'كابل كهربائي 2.5mm²',desc:'سلك نحاسي معياري للتمديدات الداخلية — بكرة 100م',badge:null,specs:[['المقطع','2.5mm²'],['الطول','100 متر'],['المادة','نحاس خالص'],['الجهد','450/750V']]},
+   en:{name:'2.5mm² Electrical Cable',desc:'Standard copper wire for indoor wiring — 100m roll',badge:null,specs:[['Cross-section','2.5mm²'],['Length','100 meters'],['Material','Pure Copper'],['Voltage','450/750V']]},
+   price:180,old:220},
+  {id:10,cat:'cables',icon:'🔋',bg:'pi2',
+   ar:{name:'كابل 6mm² للأحمال الثقيلة',desc:'سلك قوي للأجهزة الكبيرة كالمكيفات والمضخات',badge:'موصى به',specs:[['المقطع','6mm²'],['الطول','50 متر'],['المادة','نحاس'],['الجهد','1000V']]},
+   en:{name:'6mm² Heavy Load Cable',desc:'Heavy-duty cable for large appliances like AC units and pumps',badge:'Recommended',specs:[['Cross-section','6mm²'],['Length','50 meters'],['Material','Copper'],['Voltage','1000V']]},
+   price:240,old:300},
+  // BREAKERS
+  {id:11,cat:'breakers',icon:'⚡',bg:'pi3',
+   ar:{name:'قاطع أوتوماتيكي 16A',desc:'قاطع صغير للحماية من التيار الزائد للدوائر الصغيرة',badge:null,specs:[['التيار','16A'],['الجهد','230/400V'],['القطب','أحادي'],['المعيار','IEC 60898']]},
+   en:{name:'16A Circuit Breaker',desc:'Miniature breaker for overcurrent protection on small circuits',badge:null,specs:[['Current','16A'],['Voltage','230/400V'],['Pole','Single'],['Standard','IEC 60898']]},
+   price:28,old:null},
+  {id:12,cat:'breakers',icon:'⚡',bg:'pi4',
+   ar:{name:'قاطع تفاضلي 30mA',desc:'قاطع حماية من تسرب التيار — الحماية الأساسية للإنسان',badge:'أساسي',specs:[['التيار','30mA'],['الجهد','230V'],['الحساسية','عالية'],['المعيار','IEC 61008']]},
+   en:{name:'30mA RCD Breaker',desc:'Residual current device for human protection against leakage',badge:'Essential',specs:[['Current','30mA'],['Voltage','230V'],['Sensitivity','High'],['Standard','IEC 61008']]},
+   price:85,old:110},
+  // FANS
+  {id:13,cat:'fans',icon:'🌀',bg:'pi5',
+   ar:{name:'مروحة شفط حمام 150mm',desc:'مروحة صامتة لتهوية الحمامات والمطابخ بكفاءة',badge:null,specs:[['القطر','150mm'],['التدفق','260 m³/h'],['الضجيج','28dB'],['الجهد','220V']]},
+   en:{name:'150mm Bathroom Exhaust Fan',desc:'Silent ventilation fan for bathrooms and kitchens',badge:null,specs:[['Diameter','150mm'],['Airflow','260 m³/h'],['Noise','28dB'],['Voltage','220V']]},
+   price:65,old:85},
+  {id:14,cat:'fans',icon:'🌀',bg:'pi6',
+   ar:{name:'مروحة تهوية صناعية 300mm',desc:'مروحة قوية للمستودعات والمحلات التجارية الكبيرة',badge:'الأكثر مبيعاً',specs:[['القطر','300mm'],['التدفق','1200 m³/h'],['القدرة','120W'],['الجهد','220V']]},
+   en:{name:'300mm Industrial Exhaust Fan',desc:'Powerful ventilation for warehouses and large commercial spaces',badge:'Best Seller',specs:[['Diameter','300mm'],['Airflow','1200 m³/h'],['Power','120W'],['Voltage','220V']]},
+   price:165,old:200},
+  // TOOLS
+  {id:15,cat:'tools',icon:'🔧',bg:'pi7',
+   ar:{name:'طقم أدوات كهربائية احترافي',desc:'مجموعة كاملة 12 أداة للكهربائي المحترف',badge:'قيمة ممتازة',specs:[['عدد الأدوات','12 أداة'],['العزل','1000V'],['الحقيبة','مشمولة'],['المادة','كروم فاناديوم']]},
+   en:{name:'Professional Electrician Tool Set',desc:'Complete 12-piece tool kit for professional electricians',badge:'Great Value',specs:[['Tools','12 pieces'],['Insulation','1000V'],['Bag','Included'],['Material','Chrome Vanadium']]},
+   price:220,old:280},
+  {id:16,cat:'tools',icon:'🔧',bg:'pi8',
+   ar:{name:'ملتي ميتر رقمي احترافي',desc:'جهاز قياس متعدد للجهد والتيار والمقاومة',badge:null,specs:[['القياسات','V, A, Ω, Hz'],['الدقة','0.5%'],['الشاشة','LCD رقمية'],['البطاريات','AAA × 3']]},
+   en:{name:'Professional Digital Multimeter',desc:'Multi-function meter for voltage, current and resistance',badge:null,specs:[['Measurements','V, A, Ω, Hz'],['Accuracy','0.5%'],['Display','LCD Digital'],['Batteries','AAA × 3']]},
+   price:145,old:180},
+];
+
+// ══════════════════════════════════════════
+// CART STATE
+// ══════════════════════════════════════════
+let cart = [];
+let currentLang = 'ar';
+let currentCat = 'all';
+
+// ══════════════════════════════════════════
+// LANGUAGE
+// ══════════════════════════════════════════
+function applyLang(lang) {
+  currentLang = lang;
+  const body = document.body;
+  const html = document.getElementById('HR');
+  if (lang === 'en') {
+    body.className = 'en'; html.lang = 'en'; html.dir = 'ltr';
+    document.getElementById('langFlag').textContent = '🇸🇦';
+    document.getElementById('langTxt').textContent = 'عربي';
+    document.getElementById('mobLangTxt').textContent = 'عربي';
+    document.title = 'Tayf Alsalamah Electricity | Online Store';
+  } else {
+    body.className = 'ar'; html.lang = 'ar'; html.dir = 'rtl';
+    document.getElementById('langFlag').textContent = '🇬🇧';
+    document.getElementById('langTxt').textContent = 'English';
+    document.getElementById('mobLangTxt').textContent = 'English';
+    document.title = 'طيف السلامة للكهرباء | متجر إلكتروني';
+  }
+  // All data-ar / data-en elements
+  document.querySelectorAll('[data-ar],[data-en]').forEach(el => {
+    const v = el.getAttribute('data-' + lang);
+    if (v !== null) el.innerHTML = v;
+  });
+  // Placeholders
+  document.querySelectorAll('[data-ar-ph],[data-en-ph]').forEach(el => {
+    const ph = el.getAttribute('data-' + lang + '-ph');
+    if (ph) el.placeholder = ph;
+  });
+  // Search placeholder
+  const si = document.getElementById('searchInput');
+  si.placeholder = lang === 'ar' ? 'ابحث عن منتج...' : 'Search products...';
+  // Select options
+  document.querySelectorAll('select option').forEach(o => {
+    const v = o.getAttribute('data-' + lang);
+    if (v) o.textContent = v;
+  });
+  // Re-render products
+  renderProducts(currentCat);
+  updateCartUI();
+}
+
+function toggleLang() { applyLang(currentLang === 'ar' ? 'en' : 'ar'); }
+
+// ══════════════════════════════════════════
+// PRODUCTS RENDER
+// ══════════════════════════════════════════
+function renderProducts(cat, query = '') {
+  const grid = document.getElementById('prodGrid');
+  const noRes = document.getElementById('noResults');
+  let filtered = PRODUCTS.filter(p => {
+    const catMatch = cat === 'all' || p.cat === cat;
+    const searchMatch = !query || 
+      p[currentLang].name.toLowerCase().includes(query.toLowerCase()) ||
+      p[currentLang].desc.toLowerCase().includes(query.toLowerCase());
+    return catMatch && searchMatch;
+  });
+
+  if (filtered.length === 0) {
+    grid.innerHTML = '';
+    noRes.style.display = 'block';
+    return;
+  }
+  noRes.style.display = 'none';
+
+  grid.innerHTML = filtered.map(p => {
+    const d = p[currentLang];
+    const inCart = cart.find(c => c.id === p.id);
+    const cur = currentLang === 'ar' ? 'ر.س' : 'SAR';
+    return `
+    <div class="prod-card reveal" onclick="openModal(${p.id})">
+      ${d.badge ? `<div class="prod-badge">${d.badge}</div>` : ''}
+      <div class="prod-img ${p.bg}">${p.icon}</div>
+      <div class="prod-body">
+        <div class="prod-name">${d.name}</div>
+        <div class="prod-desc">${d.desc}</div>
+        <div class="prod-footer">
+          <div>
+            <div class="prod-price">${p.price} <span class="cur">${cur}</span></div>
+            ${p.old ? `<div class="prod-old">${p.old} ${cur}</div>` : ''}
+          </div>
+          <button class="add-btn" onclick="event.stopPropagation();addToCart(${p.id})">
+            ${inCart ? '✓' : '+'} <span>${currentLang === 'ar' ? 'أضف' : 'Add'}</span>
+          </button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  // re-observe
+  document.querySelectorAll('.reveal:not(.vis)').forEach(el => io.observe(el));
+}
+
+function filterCat(cat) {
+  currentCat = cat;
+  // update cat nav
+  document.querySelectorAll('.cat-nav a').forEach(a => a.classList.remove('active'));
+  document.querySelectorAll('.cat-card').forEach(c => c.classList.remove('active'));
+  renderProducts(cat, document.getElementById('searchInput').value);
+  document.getElementById('products').scrollIntoView({behavior:'smooth'});
+}
+
+function searchProducts(q) {
+  renderProducts(currentCat, q);
+}
+
+// ══════════════════════════════════════════
+// PRODUCT MODAL
+// ══════════════════════════════════════════
+function openModal(id) {
+  const p = PRODUCTS.find(x => x.id === id);
+  const d = p[currentLang];
+  const cur = currentLang === 'ar' ? 'ر.س' : 'SAR';
+  const discount = p.old ? Math.round((1 - p.price/p.old) * 100) : null;
+
+  document.getElementById('modalBody').innerHTML = `
+    <div class="modal-img ${p.bg}">${p.icon}</div>
+    <div class="modal-title">${d.name}</div>
+    <div class="modal-price-row">
+      <div class="modal-price">${p.price} ${cur}</div>
+      ${p.old ? `<div class="modal-old">${p.old} ${cur}</div>` : ''}
+      ${discount ? `<div class="modal-badge">-${discount}%</div>` : ''}
+    </div>
+    <p class="modal-desc">${d.desc}</p>
+    <div class="modal-specs">
+      <h4>${currentLang === 'ar' ? 'المواصفات' : 'Specifications'}</h4>
+      ${d.specs.map(s => `<div class="spec-row"><span>${s[0]}</span><span>${s[1]}</span></div>`).join('')}
+    </div>
+    <div class="modal-actions">
+      <div class="modal-qty">
+        <label>${currentLang === 'ar' ? 'الكمية' : 'Qty'}</label>
+        <button class="qty-btn" onclick="changeModalQty(-1)">-</button>
+        <span class="qty-val" id="mQty">1</span>
+        <button class="qty-btn" onclick="changeModalQty(1)">+</button>
+      </div>
+      <button class="btn-orange btn-add-modal" onclick="addToCartModal(${id})">
+        🛒 ${currentLang === 'ar' ? 'أضف إلى السلة' : 'Add to Cart'}
+      </button>
+    </div>
+    <div style="margin-top:14px">
+      <a href="https://wa.me/966548940393?text=${encodeURIComponent(currentLang === 'ar' ? `أريد الاستفسار عن: ${d.name}` : `I want to inquire about: ${d.name}`)}" 
+         target="_blank" class="btn-ghost" style="width:100%;justify-content:center">
+        💬 ${currentLang === 'ar' ? 'استفسر عبر واتساب' : 'Inquire via WhatsApp'}
+      </a>
+    </div>
+  `;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e && e.target !== document.getElementById('modalOverlay') && e.type !== 'click') return;
+  if (e && e.currentTarget !== document.getElementById('modalOverlay') && e.type !== 'click') return;
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+let modalQty = 1;
+function changeModalQty(d) {
+  modalQty = Math.max(1, modalQty + d);
+  document.getElementById('mQty').textContent = modalQty;
+}
+function addToCartModal(id) {
+  for(let i = 0; i < modalQty; i++) addToCart(id, true);
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+  modalQty = 1;
+}
+
+// ══════════════════════════════════════════
+// CART
+// ══════════════════════════════════════════
+function addToCart(id, silent = false) {
+  const p = PRODUCTS.find(x => x.id === id);
+  const existing = cart.find(c => c.id === id);
+  if (existing) existing.qty++;
+  else cart.push({id, qty: 1});
+  updateCartUI();
+  if (!silent) {
+    showToast(currentLang === 'ar' ? `✅ تمت الإضافة: ${p.ar.name}` : `✅ Added: ${p.en.name}`);
+    renderProducts(currentCat);
+  }
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(c => c.id !== id);
+  updateCartUI();
+  renderProducts(currentCat);
+}
+
+function changeQty(id, delta) {
+  const item = cart.find(c => c.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) removeFromCart(id);
+  else updateCartUI();
+}
+
+function updateCartUI() {
+  const total = cart.reduce((s, c) => {
+    const p = PRODUCTS.find(x => x.id === c.id);
+    return s + p.price * c.qty;
+  }, 0);
+  const count = cart.reduce((s, c) => s + c.qty, 0);
+  const countEl = document.getElementById('cartCount');
+  countEl.textContent = count;
+  countEl.style.display = count > 0 ? 'flex' : 'none';
+
+  const body = document.getElementById('cartBody');
+  const footer = document.getElementById('cartFooter');
+  const empty = document.getElementById('cartEmpty');
+  const cur = currentLang === 'ar' ? 'ر.س' : 'SAR';
+
+  if (cart.length === 0) {
+    empty.style.display = 'block';
+    footer.style.display = 'none';
+    body.innerHTML = '';
+    body.appendChild(empty);
+  } else {
+    empty.style.display = 'none';
+    footer.style.display = 'block';
+    body.innerHTML = cart.map(c => {
+      const p = PRODUCTS.find(x => x.id === c.id);
+      const d = p[currentLang];
+      return `
+      <div class="cart-item">
+        <div class="ci-img ${p.bg}">${p.icon}</div>
+        <div class="ci-info">
+          <div class="ci-name">${d.name}</div>
+          <div class="ci-price">${p.price * c.qty} ${cur}</div>
+          <div class="ci-controls">
+            <button class="qty-btn" onclick="changeQty(${p.id},-1)">-</button>
+            <span class="qty-val">${c.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${p.id},1)">+</button>
+            <button class="ci-del" onclick="removeFromCart(${p.id})">🗑️</button>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+    document.getElementById('cartTotal').innerHTML = `${total} <span>${cur}</span>`;
+  }
+
+  // update footer lang text
+  document.querySelectorAll('#cartFooter [data-ar],[data-en]').forEach(el => {
+    const v = el.getAttribute('data-' + currentLang);
+    if (v) el.textContent = v;
+  });
+}
+
+function toggleCart() {
+  document.getElementById('cartDrawer').classList.toggle('open');
+  document.getElementById('cartOverlay').classList.toggle('open');
+}
+function closeCart() {
+  document.getElementById('cartDrawer').classList.remove('open');
+  document.getElementById('cartOverlay').classList.remove('open');
+}
+
+function whatsappOrder() {
+  if (cart.length === 0) return;
+  const cur = currentLang === 'ar' ? 'ر.س' : 'SAR';
+  const total = cart.reduce((s,c) => { const p = PRODUCTS.find(x=>x.id===c.id); return s+p.price*c.qty; },0);
+  let msg = currentLang === 'ar' 
+    ? 'مرحباً، أريد طلب المنتجات التالية:\n\n'
+    : 'Hello, I want to order the following products:\n\n';
+  cart.forEach(c => {
+    const p = PRODUCTS.find(x=>x.id===c.id);
+    msg += `• ${p[currentLang].name} × ${c.qty} = ${p.price*c.qty} ${cur}\n`;
+  });
+  msg += `\n${currentLang==='ar'?'الإجمالي':'Total'}: ${total} ${cur}`;
+  window.open('https://wa.me/966548940393?text=' + encodeURIComponent(msg), '_blank');
+}
+
+function callOrder() { window.open('tel:0568181300'); }
+
+// ══════════════════════════════════════════
+// HERO SLIDER
+// ══════════════════════════════════════════
+let slide = 0, slideTimer;
+function goSlide(n) {
+  slide = n;
+  document.getElementById('slides').style.transform = `translateX(${currentLang === 'ar' ? '' : '-'}${n * 100}%)`;
+  document.querySelectorAll('.dot').forEach((d,i) => d.classList.toggle('active', i===n));
+}
+function nextSlide() { goSlide((slide+1)%3); }
+function prevSlide() { goSlide((slide+2)%3); }
+
+function startSlider() {
+  clearInterval(slideTimer);
+  slideTimer = setInterval(nextSlide, 5000);
+}
+
+// ══════════════════════════════════════════
+// MOBILE MENU
+// ══════════════════════════════════════════
+function openMob() {
+  document.getElementById('mobMenu').classList.add('open');
+  document.getElementById('mobOverlay').classList.add('open');
+}
+function closeMob() {
+  document.getElementById('mobMenu').classList.remove('open');
+  document.getElementById('mobOverlay').classList.remove('open');
+}
+
+// ══════════════════════════════════════════
+// TOAST
+// ══════════════════════════════════════════
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.querySelector('span').textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ══════════════════════════════════════════
+// FORM
+// ══════════════════════════════════════════
+function submitForm(e) {
+  e.preventDefault();
+  document.getElementById('cForm').style.display = 'none';
+  const ok = document.getElementById('fOk');
+  ok.style.display = 'block';
+  ok.textContent = ok.getAttribute('data-' + currentLang);
+}
+
+// ══════════════════════════════════════════
+// SCROLL REVEAL
+// ══════════════════════════════════════════
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
+}, {threshold: 0.1});
+
+// ══════════════════════════════════════════
+// NAV SCROLL
+// ══════════════════════════════════════════
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// ══════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════
+applyLang('ar');
+startSlider();
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
